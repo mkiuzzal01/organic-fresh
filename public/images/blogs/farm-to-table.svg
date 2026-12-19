@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7fee7"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="24" fill="url(#bg)"/>
+  <circle cx="810" cy="120" r="190" fill="#65a30d" fill-opacity="0.16"/>
+  <circle cx="150" cy="460" r="150" fill="#65a30d" fill-opacity="0.12"/>
+  <rect x="72" y="110" width="180" height="42" rx="21" fill="#65a30d"/>
+  <text x="162" y="138" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#ffffff">SUSTAINABILITY</text>
+  <text x="72" y="235" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" fill="#111827">Why Farm-to-Table Organic Matters</text>
+  <path d="M72 300 Q 220 265 380 300 T 720 295" fill="none" stroke="#65a30d" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+  <text x="72" y="450" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" fill="#374151">OrganicFresh Journal &#8226; Farm to Table</text>
+</svg>

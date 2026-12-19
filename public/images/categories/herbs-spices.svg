@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="36" fill="url(#g)"/>
+  <circle cx="300" cy="250" r="145" fill="#a16207" fill-opacity="0.18"/>
+  <circle cx="300" cy="250" r="112" fill="#ffffff" fill-opacity="0.88"/>
+  <g transform="translate(215, 165) scale(1.7)"><circle cx="50" cy="58" r="24" fill="#ca8a04"/><path d="M26 56 C38 38 62 38 74 56 Z" fill="#eab308"/><circle cx="44" cy="48" r="2" fill="#fef08a"/><circle cx="55" cy="50" r="2" fill="#fef08a"/></g>
+  <text x="300" y="468" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#1f2937">Herbs &amp; Spices</text>
+  <text x="300" y="512" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="500" fill="#4b5563">Sun-Dried Botanicals</text>
+</svg>

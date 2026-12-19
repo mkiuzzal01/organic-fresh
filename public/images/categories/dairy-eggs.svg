@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="36" fill="url(#g)"/>
+  <circle cx="300" cy="250" r="145" fill="#0284c7" fill-opacity="0.18"/>
+  <circle cx="300" cy="250" r="112" fill="#ffffff" fill-opacity="0.88"/>
+  <g transform="translate(215, 165) scale(1.7)"><path d="M36 24 L64 24 L68 38 L68 84 L32 84 L32 38 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/><rect x="38" y="16" width="24" height="8" rx="2" fill="#0284c7"/><rect x="38" y="48" width="24" height="20" rx="3" fill="#38bdf8" opacity="0.45"/></g>
+  <text x="300" y="468" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#1f2937">Dairy &amp; Eggs</text>
+  <text x="300" y="512" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="500" fill="#4b5563">Grass-Fed &amp; Free Range</text>
+</svg>
