@@ -8,6 +8,7 @@ import {
 import {
   ReactNode,
   TextareaHTMLAttributes,
+  useCallback,
   useId,
   useRef,
   useEffect,
@@ -39,15 +40,15 @@ export default function TextArea<T extends FieldValues>({
   const textareaId = useId();
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
-  const adjustHeight = () => {
+  const adjustHeight = useCallback(() => {
     if (!autoResize || !textareaRef.current) return;
     textareaRef.current.style.height = "auto";
     textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
-  };
+  }, [autoResize]);
 
   useEffect(() => {
     adjustHeight();
-  }, []);
+  }, [adjustHeight]);
 
   return (
     <Controller

@@ -9,38 +9,14 @@ export interface Product {
     mainCategory: string;
 }
 
-
 export interface WishListState {
     items: Product[];
     itemsCount: number;
 }
 
-const WISHLIST_STORAGE_KEY = "wishlist";
-
-const loadFromLocalStorage = (): Product[] => {
-    try {
-        const data = localStorage.getItem(WISHLIST_STORAGE_KEY);
-        return data ? JSON.parse(data) : [];
-    } catch (error) {
-        console.error("Failed to load wishlist from localStorage:", error);
-        return [];
-    }
-};
-
-const saveToLocalStorage = (items: Product[]) => {
-    try {
-        localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(items));
-    } catch (error) {
-        console.error("Failed to save wishlist to localStorage:", error);
-    }
-};
-
-
-// Initial State
-
 const initialState: WishListState = {
-    items: loadFromLocalStorage(),
-    itemsCount: loadFromLocalStorage().length,
+    items: [],
+    itemsCount: 0,
 };
 
 const wishListSlice = createSlice({
@@ -54,7 +30,6 @@ const wishListSlice = createSlice({
 
             if (!exists) {
                 state.items.push(action.payload);
-                saveToLocalStorage(state.items);
                 state.itemsCount = state.items.length;
             }
         },
@@ -63,13 +38,11 @@ const wishListSlice = createSlice({
             state.items = state.items.filter(
                 (item) => item.id !== action.payload
             );
-            saveToLocalStorage(state.items);
             state.itemsCount = state.items.length;
         },
 
         clearWishList: (state) => {
             state.items = [];
-            saveToLocalStorage([]);
             state.itemsCount = 0;
         },
     },

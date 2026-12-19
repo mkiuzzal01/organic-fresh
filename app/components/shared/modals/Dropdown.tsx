@@ -2,7 +2,7 @@
 
 import { setDropdownModal } from "@/app/redux/features/modal/modalSlice";
 import { useAppDispatch, useAppSelector } from "@/app/redux/hooks/hook";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 
 interface DropdownProps {
   trigger: React.ReactNode;
@@ -28,7 +28,7 @@ export default function Dropdown({ trigger, children }: DropdownProps) {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("touchstart", handleClickOutside);
     };
-  }, []);
+  }, [dispatch]);
 
   return (
     <section ref={ref}>

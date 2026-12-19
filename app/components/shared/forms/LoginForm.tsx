@@ -14,10 +14,10 @@ import Cookies from 'js-cookie';
 
 export default function LoginForm({ redirect }: { redirect?: string }) {
   const dispatch = useAppDispatch();
-  const navigate = useRouter()
+  const navigate = useRouter();
   const [login, { isLoading }] = useLoginMutation();
 
-  const handleSubmit = async (values: any) => {
+  const submitCredentials = async (values: { email: string; password: string }) => {
     try {
       const res = await login(values).unwrap();
 
@@ -40,7 +40,9 @@ export default function LoginForm({ redirect }: { redirect?: string }) {
           alignment: "right",
         });
 
-        navigate.push(redirect ? redirect : "/");
+        const destination =
+          redirect || (decoded?.role === "admin" ? "/admin" : "/");
+        navigate.push(destination);
       }
     } catch (error: any) {
       showToast({
@@ -52,15 +54,16 @@ export default function LoginForm({ redirect }: { redirect?: string }) {
     }
   };
 
-
   return (
     <div className="flex items-center justify-center min-h-screen p-4">
-      <div className="w-full max-w-lg border border-gray-200 p-6 shadow-lg rounded-lg">
+      <div className="w-full max-w-lg border border-gray-200 p-6 shadow-lg rounded-lg bg-white">
         <SectionHeader title="Login" subtitle="Welcome back! Please enter your details." />
 
-        <AppForm defaultValues={{ email: "cymyfesoxo@mailinator.com", password: "Pa$$w0rd!" }} onSubmit={handleSubmit}>
+        <AppForm
+          defaultValues={{ email: "cymyfesoxo@mailinator.com", password: "Pa$$w0rd!" }}
+          onSubmit={submitCredentials}
+        >
           <div className="space-y-5">
-            {/* Email */}
             <TextInput
               name="email"
               type="email"
@@ -70,7 +73,6 @@ export default function LoginForm({ redirect }: { redirect?: string }) {
               required
             />
 
-            {/* Password */}
             <TextInput
               name="password"
               type="password"
@@ -80,7 +82,6 @@ export default function LoginForm({ redirect }: { redirect?: string }) {
               required
             />
 
-            {/* Remember + Forgot */}
             <div className="flex items-center justify-between text-sm">
               <label className="flex items-center gap-2 cursor-pointer select-none">
                 <input type="checkbox" className="accent-black rounded" />
@@ -92,12 +93,42 @@ export default function LoginForm({ redirect }: { redirect?: string }) {
               </Link>
             </div>
 
-            {/* Submit */}
-            <SubmitButton disabled={isLoading} title="Login" className="w-full" />
+            <SubmitButton disabled={isLoading} isLoading={isLoading} title="Login" className="w-full" />
           </div>
         </AppForm>
 
-        {/* Register */}
+        <div className="mt-5 rounded-lg border border-emerald-200 bg-emerald-50/70 p-3 text-xs text-emerald-900 space-y-2">
+          <p className="font-semibold">Quick Demo Accounts:</p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              disabled={isLoading}
+              onClick={() =>
+                submitCredentials({
+                  email: "cymyfesoxo@mailinator.com",
+                  password: "Pa$$w0rd!",
+                })
+              }
+              className="rounded border border-[#81b03f] bg-white px-2.5 py-1 font-medium text-[#81b03f] hover:bg-[#81b03f] hover:text-white transition"
+            >
+              Sign in as Demo Customer
+            </button>
+            <button
+              type="button"
+              disabled={isLoading}
+              onClick={() =>
+                submitCredentials({
+                  email: "admin@organicfresh.demo",
+                  password: "Admin@1234",
+                })
+              }
+              className="rounded border border-gray-700 bg-gray-800 px-2.5 py-1 font-medium text-white hover:bg-gray-900 transition"
+            >
+              Sign in as Demo Admin
+            </button>
+          </div>
+        </div>
+
         <p className="text-center text-sm mt-6 text-gray-600">
           Do not have an account?{' '}
           <Link href="/register" className="font-semibold text-black hover:underline">

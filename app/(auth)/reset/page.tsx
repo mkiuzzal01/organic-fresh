@@ -1,10 +1,15 @@
 import Container from '@/app/components/shared/Container'
 import ResetForm from '@/app/components/shared/forms/ResetForm'
 
-export default function page() {
+interface Props {
+  searchParams: Promise<{ t?: string }>;
+}
+
+export default async function page({ searchParams }: Props) {
+  const { t } = await searchParams;
   return (
     <Container>
-      <ResetForm />
+      <ResetForm initialToken={t || ''} />
     </Container>
   )
 }

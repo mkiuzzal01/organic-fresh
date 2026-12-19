@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import SectionHeader from "../shared/SectionHeader";
 import Loader from "../shared/Loader";
-import Link from "next/link";
 import { useAppDispatch, useAppSelector } from "@/app/redux/hooks/hook";
 import ModalContainer from "../shared/modals/ModalContainer";
 import UpdateProfile from "./UpdateProfile";
@@ -35,12 +34,20 @@ const InfoItem = ({ icon, label, value }: InfoItemProps) => (
 );
 
 export default function Profile() {
-  const { data, isLoading, } = useGetProfileQuery({});
+  const { data, isLoading } = useGetProfileQuery({});
   const dispatch = useAppDispatch();
   const { itemsCount } = useAppSelector((state) => state.wishList);
   const { itemsCount: cartItemsCount } = useAppSelector((state) => state.cart);
   const { updateProfileModalOpen } = useAppSelector((state) => state.modal);
+
   if (isLoading) return <Loader />;
+  if (!data?.data) {
+    return (
+      <div className="py-12 text-center text-gray-500">
+        Unable to load profile information. Please sign in again.
+      </div>
+    );
+  }
 
   const {
     firstName,
@@ -59,8 +66,7 @@ export default function Profile() {
     <div>
       <SectionHeader title="Profile" subtitle="Your profile information" />
 
-      {/* Basic Info */}
-      <section className="mb-8 bg-white p-6  shadow-md">
+      <section className="mb-8 bg-white p-6 shadow-md">
         <h2 className="text-xl font-semibold mb-4">Basic Information</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <InfoItem icon={<User className="text-blue-500" />} label="Name" value={`${firstName} ${lastName}`} />
@@ -72,7 +78,6 @@ export default function Profile() {
         </div>
       </section>
 
-      {/* Activity Stats */}
       <section className="mb-8 bg-white p-6 shadow-md">
         <h2 className="text-xl font-semibold mb-4">Activity</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -82,7 +87,6 @@ export default function Profile() {
         </div>
       </section>
 
-      {/* Account Dates */}
       <section className="bg-white p-6 shadow-md">
         <h2 className="text-xl font-semibold mb-4">Account Info</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -92,7 +96,10 @@ export default function Profile() {
       </section>
 
       <div className="flex justify-center py-6">
-        <button onClick={() => dispatch(setUpdateProfileModal(!updateProfileModalOpen))} className="bg-[#81b03f] text-white px-4 py-2 hover:bg-[#81b03f]/80 transition">
+        <button
+          onClick={() => dispatch(setUpdateProfileModal(!updateProfileModalOpen))}
+          className="bg-[#81b03f] text-white px-4 py-2 hover:bg-[#81b03f]/80 transition"
+        >
           Update Profile
         </button>
       </div>

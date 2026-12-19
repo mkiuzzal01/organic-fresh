@@ -7,7 +7,7 @@ interface MagnifierImageProps {
   alt: string;
   width?: number;
   height?: number;
-  zoom?: number; // zoom factor
+  zoom?: number;
 }
 
 export default function MagnifierImage({
@@ -17,6 +17,7 @@ export default function MagnifierImage({
 }: MagnifierImageProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [lensPos, setLensPos] = useState({ x: 0, y: 0 });
+  const [bounds, setBounds] = useState({ width: 0, height: 0 });
   const [showLens, setShowLens] = useState(false);
 
   const handleMouseMove = (e: MouseEvent) => {
@@ -25,7 +26,7 @@ export default function MagnifierImage({
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    // clamp to container
+    setBounds({ width: rect.width, height: rect.height });
     setLensPos({
       x: Math.max(0, Math.min(x, rect.width)),
       y: Math.max(0, Math.min(y, rect.height)),
@@ -47,8 +48,7 @@ export default function MagnifierImage({
         className="w-full h-full object-cover transition-transform duration-300"
       />
 
-      {/* Lens */}
-      {showLens && (
+      {showLens && bounds.width > 0 && (
         <div
           className="pointer-events-none absolute w-60 h-60 rounded-full border-2 border-gray-300 bg-white/10 backdrop-blur-sm"
           style={{
@@ -56,10 +56,8 @@ export default function MagnifierImage({
             top: lensPos.y - 120,
             backgroundImage: `url(${src})`,
             backgroundRepeat: 'no-repeat',
-            backgroundSize: `${containerRef.current?.offsetWidth! * zoom}px ${containerRef.current?.offsetHeight! * zoom
-              }px`,
-            backgroundPosition: `-${lensPos.x * zoom - 120}px -${lensPos.y * zoom - 120
-              }px`,
+            backgroundSize: `${bounds.width * zoom}px ${bounds.height * zoom}px`,
+            backgroundPosition: `-${lensPos.x * zoom - 120}px -${lensPos.y * zoom - 120}px`,
           }}
         />
       )}

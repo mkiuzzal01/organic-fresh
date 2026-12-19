@@ -7,6 +7,7 @@ import SubmitButton from "../buttons/SubmitButton"
 import Link from "next/link"
 import { useRegisterMutation } from "@/app/redux/features/auth/auth.api"
 import { useRouter } from "next/navigation"
+import { showToast } from "@/app/utils/Toast"
 
 interface RegisterFormValues {
   firstName: string
@@ -22,21 +23,25 @@ export default function Register() {
   const handleSubmit = async (values: RegisterFormValues, reset: () => void) => {
     try {
       const res = await registerUser(values).unwrap()
-      console.log("Registration successful:", res)
+      showToast({
+        message: res?.message || "Account created! Demo OTP: 123456",
+        type: "success",
+      })
       reset()
       if (res.success && res.data.token) {
         navigate.push(`/verify-email?t=${res.data.token}`)
       }
     } catch (error: any) {
-      console.error("Registration failed:", error)
-      // TODO: show error toast
+      showToast({
+        message: error?.data?.message || "Registration failed",
+        type: "error",
+      })
     }
   }
 
   return (
-    <div className="flex items-center justify-center h-screen">
+    <div className="flex items-center justify-center min-h-screen py-8">
       <div className="w-full max-w-lg bg-white border border-gray-200 p-6 rounded-lg shadow-sm">
-
         <SectionHeader
           title="Create Account"
           subtitle="Sign up to get started"
@@ -52,8 +57,6 @@ export default function Register() {
           onSubmit={handleSubmit}
         >
           <div className="space-y-5">
-
-            {/* Name Fields */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <TextInput
                 name="firstName"
@@ -73,7 +76,6 @@ export default function Register() {
               />
             </div>
 
-            {/* Email */}
             <TextInput
               name="email"
               type="email"
@@ -83,7 +85,6 @@ export default function Register() {
               required
             />
 
-            {/* Password */}
             <TextInput
               name="password"
               type="password"
@@ -93,17 +94,15 @@ export default function Register() {
               required
             />
 
-            {/* Submit Button */}
             <SubmitButton
               title={isLoading ? "Creating Account..." : "Create Account"}
               disabled={isLoading}
+              isLoading={isLoading}
               className="w-full"
             />
-
           </div>
         </AppForm>
 
-        {/* Login Redirect */}
         <p className="text-center text-sm mt-6 text-gray-600">
           Already have an account?{" "}
           <Link
@@ -113,9 +112,7 @@ export default function Register() {
             Sign In
           </Link>
         </p>
-
       </div>
     </div>
-
   )
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ShoppingCart, Search, Menu, X, User, LogOut, CircleUser } from 'lucide-react';
+import { ShoppingCart, Search, Menu, X, User, LogOut, CircleUser, Shield } from 'lucide-react';
 import { navItems } from './navitems';
 import { usePathname } from 'next/navigation';
 import SheetContainer from '../shared/modals/SheetContainer';
@@ -107,6 +107,11 @@ export default function Navbar() {
                   <Link href="/orders" className="hover:bg-gray-100 px-3 py-2 rounded flex items-center gap-2">
                     <ShoppingCart size={20} /> My Orders
                   </Link>
+                  {user.role === 'admin' && (
+                    <Link href="/admin" className="hover:bg-green-50 text-[#81b03f] px-3 py-2 rounded flex items-center gap-2 font-medium">
+                      <Shield size={20} /> Admin Panel
+                    </Link>
+                  )}
                   <button
                     onClick={handleLogout}
                     className="hover:bg-red-50 px-3 py-2 rounded text-red-600 flex items-center gap-2"

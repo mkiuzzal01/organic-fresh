@@ -4,19 +4,21 @@ import Image from "next/image";
 import { useGetProfileQuery } from "@/app/redux/features/auth/auth.api";
 import Loader from "../shared/Loader";
 import SectionHeader from "../shared/SectionHeader";
-import { Order, OrderItem, UserProfile } from "@/app/redux/types/TProfile";
+import { Order, OrderItem } from "@/app/redux/types/TProfile";
 
 const StatusBadge = ({ status }: { status: string }) => {
   const statusStyles: Record<string, string> = {
     pending: "bg-yellow-500",
+    processing: "bg-blue-500",
     completed: "bg-green-500",
     cancelled: "bg-red-500",
   };
 
   return (
     <span
-      className={`px-2 py-1 rounded text-white text-xs capitalize ${statusStyles[status] ?? "bg-gray-400"
-        }`}
+      className={`px-2 py-1 rounded text-white text-xs capitalize ${
+        statusStyles[status] ?? "bg-gray-400"
+      }`}
     >
       {status}
     </span>
@@ -26,7 +28,7 @@ const StatusBadge = ({ status }: { status: string }) => {
 const OrderItemsList = ({ items }: { items: OrderItem[] }) => (
   <div className="flex flex-col gap-2">
     {items.map((item) => (
-      <div key={item.code} className="flex items-center gap-2">
+      <div key={item._id || item.code} className="flex items-center gap-2">
         <Image
           src={item.thumbnail}
           alt={item.name}
@@ -44,12 +46,10 @@ const OrderItemsList = ({ items }: { items: OrderItem[] }) => (
 );
 
 export default function Orders() {
-
   const { data, isLoading } = useGetProfileQuery({});
   if (isLoading) return <Loader />;
 
-
-  const orders: Order[] = data.data.orders || [];
+  const orders: Order[] = data?.data?.orders || [];
 
   return (
     <div className="p-6 max-w-6xl mx-auto">
@@ -99,7 +99,9 @@ export default function Orders() {
                   <td className="py-3 px-4 text-sm">
                     <StatusBadge status={order.status} />
                   </td>
-                  <td className="py-3 px-4 text-sm font-medium text-gray-800">${order.total}</td>
+                  <td className="py-3 px-4 text-sm font-medium text-gray-800">
+                    ৳ {order.total}
+                  </td>
                 </tr>
               ))}
             </tbody>

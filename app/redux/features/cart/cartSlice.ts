@@ -17,36 +17,20 @@ export interface CartState {
   shippingCharge: number;
 }
 
-//  Local Storage:
-
-const CART_STORAGE_KEY = "cart";
-
-const loadFromLocalStorage = (): CartItem[] => {
-  try {
-    const data = localStorage.getItem(CART_STORAGE_KEY);
-    return data ? JSON.parse(data) : [];
-  } catch (error) {
-    console.error("Failed to load cart from localStorage:", error);
-    return [];
-  }
-};
-
-const saveToLocalStorage = (items: CartItem[]) => {
-  try {
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
-  } catch (error) {
-    console.error("Failed to save cart to localStorage:", error);
-  }
-};
-
-// Initial State:
 const initialState: CartState = {
-  items: loadFromLocalStorage(),
-  itemsCount: loadFromLocalStorage().length,
+  items: [],
+  itemsCount: 0,
   shippingCharge: 50,
-  subTotal: loadFromLocalStorage().reduce((acc, item) => acc + item.price * item.quantity, 0),
-  totalPrice: loadFromLocalStorage().reduce((acc, item) => acc + item.price * item.quantity, 0) + 50,
+  subTotal: 0,
+  totalPrice: 50,
 };
+
+function recalculateTotals(state: CartState) {
+  state.itemsCount = state.items.length;
+  state.subTotal = state.items.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  state.totalPrice =
+    state.items.length > 0 ? state.subTotal + state.shippingCharge : 0;
+}
 
 const cartSlice = createSlice({
   name: "cart",
@@ -63,23 +47,16 @@ const cartSlice = createSlice({
         state.items.push(action.payload);
       }
 
-      saveToLocalStorage(state.items);
-      state.itemsCount = state.items.length;
-      state.subTotal = state.items.reduce((acc, item) => acc + item.price * item.quantity, 0);
-      state.totalPrice = state.items.reduce((acc, item) => acc + item.price * item.quantity, 0) + state.shippingCharge;
+      recalculateTotals(state);
     },
 
     removeFromCart: (state, action: PayloadAction<string>) => {
       state.items = state.items.filter((item) => item.id !== action.payload);
-      saveToLocalStorage(state.items);
-      state.itemsCount = state.items.length;
-      state.subTotal = state.items.reduce((acc, item) => acc + item.price * item.quantity, 0);
-      state.totalPrice = state.items.reduce((acc, item) => acc + item.price * item.quantity, 0) + state.shippingCharge;
+      recalculateTotals(state);
     },
 
     clearCart: (state) => {
       state.items = [];
-      saveToLocalStorage([]);
       state.itemsCount = 0;
       state.subTotal = 0;
       state.totalPrice = 0;
@@ -87,8 +64,6 @@ const cartSlice = createSlice({
   },
 });
 
-
-export const { addToCart, removeFromCart, clearCart } =
-  cartSlice.actions;
+export const { addToCart, removeFromCart, clearCart } = cartSlice.actions;
 
 export default cartSlice.reducer;

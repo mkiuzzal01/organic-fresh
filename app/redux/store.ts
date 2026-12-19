@@ -14,30 +14,36 @@ import {
   PERSIST,
   PURGE,
   REGISTER,
-} from "redux-persist";
-import storage from "redux-persist/lib/storage";
+} from 'redux-persist';
+import createWebStorage from 'redux-persist/lib/storage/createWebStorage';
 
-// Persist configs for each reducer
+const createNoopStorage = () => ({
+  getItem: () => Promise.resolve(null),
+  setItem: (_key: string, value: string) => Promise.resolve(value),
+  removeItem: () => Promise.resolve(),
+});
+
+const storage =
+  typeof window !== 'undefined' ? createWebStorage('local') : createNoopStorage();
+
 const authPersistConfig = {
-  key: "auth",
+  key: 'auth',
   storage,
 };
 
 const wishlistPersistConfig = {
-  key: "wishlist",
+  key: 'wishlist',
   storage,
 };
 
 const cartPersistConfig = {
-  key: "cart",
+  key: 'cart',
   storage,
 };
 
-// Wrap reducers with persistReducer
 const persistedAuthReducer = persistReducer(authPersistConfig, authSlice);
 const persistedWishlistReducer = persistReducer(wishlistPersistConfig, wishListSlice);
 const persistedCartReducer = persistReducer(cartPersistConfig, cartSlice);
-
 
 export const store = configureStore({
   reducer: {
@@ -53,9 +59,9 @@ export const store = configureStore({
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
     }).concat(baseApi.middleware),
-  devTools: process.env.NEXT_MODE !== "production",
+  devTools: process.env.NEXT_MODE !== 'production',
 });
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
-export const persistor = persistStore(store)
+export const persistor = persistStore(store);

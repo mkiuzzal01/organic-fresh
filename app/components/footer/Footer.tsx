@@ -43,6 +43,7 @@ export default async function Footer() {
         { label: 'Register', href: '/register' },
         { label: 'Order History', href: '/orders' },
         { label: 'Wishlist', href: '/wishlist' },
+        { label: 'Admin Dashboard', href: '/admin' },
       ],
     },
     {

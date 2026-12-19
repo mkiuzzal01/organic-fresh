@@ -12,7 +12,6 @@ import { FieldValues } from "react-hook-form"
 import { clearCart } from "@/app/redux/features/cart/cartSlice"
 import { showToast } from "@/app/utils/Toast"
 import { useRouter } from "next/navigation"
-import { setTimeout } from "timers"
 import { selectCurrentUser } from "@/app/redux/features/auth/authSlice"
 
 
@@ -73,7 +72,7 @@ export default function CheckoutForm() {
 
       setTimeout(() => {
         if (user == null) {
-          navigate.push(`/login?redirect=${window.location.href}`);
+          navigate.push(`/login?redirect=${encodeURIComponent(window.location.pathname)}`);
         }
       }, 3000)
 

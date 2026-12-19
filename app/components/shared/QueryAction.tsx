@@ -26,15 +26,6 @@ export default function QueryAction({
 
   const [searchInput, setSearchInput] = useState(initialSearch);
 
-  // Debounce effect
-  useEffect(() => {
-    const handler = setTimeout(() => {
-      updateQuery('searchTerm', searchInput);
-    }, 500); 
-
-    return () => clearTimeout(handler);
-  }, [searchInput]);
-
   const updateQuery = useCallback(
     (key: string, value: string | number) => {
       const params = new URLSearchParams(searchParams.toString());
@@ -43,18 +34,28 @@ export default function QueryAction({
       } else {
         params.set(key, String(value));
       }
-      router.push(`${pathname}?${params.toString()}`, { scroll: false });
+      const queryString = params.toString();
+      router.push(queryString ? `${pathname}?${queryString}` : pathname, { scroll: false });
     },
     [router, pathname, searchParams]
   );
+
+  useEffect(() => {
+    const current = searchParams.get('searchTerm') || '';
+    if (searchInput === current) return;
+
+    const handler = setTimeout(() => {
+      updateQuery('searchTerm', searchInput);
+    }, 450);
+
+    return () => clearTimeout(handler);
+  }, [searchInput, searchParams, updateQuery]);
 
   const rangePercent = (Math.min(1000, Math.max(10, range)) / 1000) * 100;
 
   return (
     <div className="w-full">
-      {/* Main container */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
-        {/* Search Input */}
         {isSearch && (
           <div
             className={`
@@ -68,8 +69,9 @@ export default function QueryAction({
           >
             <Search
               size={16}
-              className={`absolute left-3.5 shrink-0 transition-colors duration-150 ${focused === 'search' ? 'text-[#81b03f]' : 'text-[81b03f]/70'
-                }`}
+              className={`absolute left-3.5 shrink-0 transition-colors duration-150 ${
+                focused === 'search' ? 'text-[#81b03f]' : 'text-[#81b03f]/70'
+              }`}
             />
             <input
               type="text"
@@ -102,7 +104,6 @@ export default function QueryAction({
           </div>
         )}
 
-        {/* Sort Select */}
         {isFilter && (
           <div
             className={`
@@ -115,8 +116,9 @@ export default function QueryAction({
           >
             <ArrowUpDown
               size={15}
-              className={`pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors duration-150 ${focused === 'sort' ? 'text-[#81b03f]' : 'text-slate-400'
-                }`}
+              className={`pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors duration-150 ${
+                focused === 'sort' ? 'text-[#81b03f]' : 'text-slate-400'
+              }`}
             />
             <select
               value={sort}
@@ -153,7 +155,6 @@ export default function QueryAction({
         )}
       </div>
 
-      {/* Range Slider */}
       {isRange && (
         <div className="mt-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm">
           <div className="mb-2.5 flex items-center justify-between">
