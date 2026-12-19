@@ -12,7 +12,7 @@ export default function CategoryCard({ category }: Props) {
       <Link href={`/categories/${category.slug}`}>
         {/* Category Image */}
         <Image
-          src={category.image || '/placeholder.png'}
+          src={category.image || '/images/categories/fruits.svg'}
           alt={category.name || 'Category Image'}
           fill
           className="object-cover w-full h-full duration-300 group-hover:scale-110"

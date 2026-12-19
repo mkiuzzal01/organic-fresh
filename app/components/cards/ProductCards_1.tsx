@@ -16,7 +16,7 @@ export default function ProductCards_1({ payload }: ProductCardsProps) {
       {/* Image Container */}
       <div className="relative w-full aspect-square overflow-hidden bg-slate-50">
         <Image
-          src={payload?.thumbnail || '/placeholder.png'}
+          src={payload?.thumbnail || '/images/products/apple.svg'}
           alt={payload?.name || 'Product Image'}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"

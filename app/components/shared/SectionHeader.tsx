@@ -12,7 +12,7 @@ export default function SectionHeader({ title, subtitle, image, align = "center"
   return (
     <div className={`py-12 flex flex-col items-${align} text-${align}`}>
       <div className='relative'>
-        <Image src={image || "https://freebw.com/templates/oragnive-v1/images/icons/symbol-02.png"} alt="" width={100} height={100} />
+        <Image src={image || "/images/icons/section-leaf.svg"} alt="" width={100} height={100} />
       </div>
       <div className='absolute'>
         <p className={`text-${color} italic text-lg font-bold mb-2`}>{subtitle}</p>

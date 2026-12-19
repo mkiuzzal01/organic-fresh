@@ -21,21 +21,21 @@ export default function Testimonial() {
       message:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam nec metus placerat. Nullam nec metus placerat. Nullam nec metus placerat. ",
       rating: 5,
-      image: "https://freebw.com/templates/oragnive-v1/images/avatar-01.jpg",
+      image: "/images/avatars/avatar-01.jpg",
     },
     {
       name: "Jane Doe",
       message:
         "Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae.",
       rating: 4,
-      image: "https://freebw.com/templates/oragnive-v1/images/avatar-02.jpg",
+      image: "/images/avatars/avatar-02.jpg",
     },
     {
       name: "Mike Smith",
       message:
         "Suspendisse potenti. Fusce in risus ac ligula facilisis sodales. Suspendisse potenti. Fusce in risus ac ligula facilisis sodales.",
       rating: 5,
-      image: "https://freebw.com/templates/oragnive-v1/images/avatar-03.jpg",
+      image: "/images/avatars/avatar-03.jpg",
     },
   ];
 

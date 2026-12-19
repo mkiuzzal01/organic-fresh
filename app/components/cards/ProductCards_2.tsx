@@ -54,7 +54,7 @@ export default function ProductCards_2({ payload }: ProductCardsProps) {
       {/* Image */}
       <div className="relative w-28 h-28 sm:w-36 sm:h-36 shrink-0 overflow-hidden rounded-xl bg-slate-50">
         <Image
-          src={payload?.thumbnail || '/placeholder.png'}
+          src={payload?.thumbnail || '/images/products/apple.svg'}
           alt={payload?.name || 'Product Image'}
           fill
           sizes="(max-width: 640px) 112px, 144px"

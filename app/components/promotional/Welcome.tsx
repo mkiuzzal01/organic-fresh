@@ -7,22 +7,22 @@ export default function Welcome() {
     {
       title: "100% Organic",
       description: "Discover farm-fresh vegetables, fruits, and organic products grown with love and delivered straight from nature.",
-      image: "https://freebw.com/templates/oragnive-v1/images/icons/icon1.1.png",
+      image: "/images/icons/organic.svg",
     },
     {
       title: "Family Healthy",
       description: "Eat clean, live green! Our products are sourced directly from local farms.",
-      image: "https://freebw.com/templates/oragnive-v1/images/icons/icon2.2.png",
+      image: "/images/icons/family.svg",
     },
     {
       title: "Always Fresh",
       description: "Our products are always fresh and carefully selected for your health.",
-      image: "https://freebw.com/templates/oragnive-v1/images/icons/icon3.3.png",
+      image: "/images/icons/fresh.svg",
     },
     {
       title: "Food Safety",
       description: "We ensure the highest standards of hygiene and food safety.",
-      image: "https://freebw.com/templates/oragnive-v1/images/icons/icon4.4.png",
+      image: "/images/icons/safety.svg",
     },
   ]
 
@@ -59,11 +59,11 @@ export default function Welcome() {
         {/* Main image */}
         <div className="flex justify-center">
           <Image
-            src="https://freebw.com/templates/oragnive-v1/images/other-01.jpg"
+            src="/images/sections/welcome-produce.jpg"
             alt="Fresh Produce"
             width={500}
             height={500}
-            className="rounded-lg object-cover w-full max-w-md sm:max-w-lg md:max-w-full"
+            className="rounded-2xl shadow-md object-cover w-full max-w-md sm:max-w-lg md:max-w-full"
           />
         </div>
 

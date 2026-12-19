@@ -13,13 +13,13 @@ const slides = [
     subtitle: 'Delivered to Your Door',
     description:
       'Discover farm-fresh vegetables, fruits, and organic products grown with love and delivered straight from nature.',
-    image: 'https://freebw.com/templates/oragnive-v1/images/bg-slide-01.jpg',
+    image: '/images/sections/banner-01.jpg',
   },
   {
     title: 'Farm-to-Table Goodness',
     subtitle: 'Natural & Healthy',
     description: 'Eat clean, live green! Our products are sourced directly from local farms.',
-    image: 'https://freebw.com/templates/oragnive-v1/images/bg-slide-02.jpg',
+    image: '/images/sections/banner-02.jpg',
   }
 ];
 
@@ -43,6 +43,7 @@ export default function Banner() {
                 className="absolute inset-0 bg-center bg-cover"
                 style={{ backgroundImage: `url(${slide.image})` }}
               />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#faf8f4]/85 via-[#faf8f4]/40 to-transparent md:from-[#faf8f4]/55 md:via-transparent" />
 
 
               {/* Content */}

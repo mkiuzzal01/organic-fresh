@@ -9,22 +9,22 @@ export default function page() {
     {
       name: 'Mohammad',
       role: 'CEO',
-      image: 'https://freebw.com/templates/oragnive-v1/images/other-11.jpg'
+      image: '/images/team/team-1.jpg'
     },
     {
       name: 'Ismoil',
       role: 'CTO',
-      image: 'https://freebw.com/templates/oragnive-v1/images/other-11.jpg'
+      image: '/images/team/team-2.jpg'
     },
     {
       name: 'Sardor',
       role: 'Marketer',
-      image: 'https://freebw.com/templates/oragnive-v1/images/other-11.jpg'
+      image: '/images/team/team-3.jpg'
     },
     {
       name: 'John Doe',
       role: 'Farmer',
-      image: 'https://freebw.com/templates/oragnive-v1/images/other-11.jpg'
+      image: '/images/team/team-4.jpg'
     },
   ]
 
@@ -34,8 +34,8 @@ export default function page() {
         <SectionHeader title='About Us' subtitle='About' />
         <div className='space-y-6'>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
-            <div className='relative w-full h-full aspect-square'>
-              <Image src="https://freebw.com/templates/oragnive-v1/images/other-13.jpg" alt="About" fill className='w-full h-full object-cover' />
+            <div className='relative w-full h-full aspect-square overflow-hidden rounded-xl'>
+              <Image src="/images/sections/about-farm.jpg" alt="Our organic farm" fill className='w-full h-full object-cover' />
             </div>
             <div className='space-y-4'>
               <h2 className='text-3xl font-bold italic'>Story from our farm</h2>
@@ -57,7 +57,7 @@ export default function page() {
                 Which toil and pain can procure him some great pleasure.</p>
               <div className='flex items-center gap-4'>
                 <div className='flex items-center gap-2'>
-                  <Image src="https://freebw.com/templates/oragnive-v1/images/other-11.jpg" alt="About" width={50} height={50} className='w-12 h-12 object-cover rounded-full' />
+                  <Image src="/images/team/team-4.jpg" alt="John Doe" width={50} height={50} className='w-12 h-12 object-cover rounded-full' />
                   <div>
                     <h3 className='font-bold'>John Doe</h3>
                     <p className='text-gray-500'>Farmer</p>
