@@ -12,16 +12,16 @@
     "@reduxjs/toolkit": "^2.11.2",
     "@types/js-cookie": "^3.0.6",
     "animate.css": "^4.1.1",
-    "js-cookie": "^3.0.5",
+    "js-cookie": "^3.0.7",
     "jwt-decode": "^4.0.0",
     "lucide-react": "^0.564.0",
-    "next": "16.1.6",
+    "next": "16.4.5",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-hook-form": "^7.71.2",
     "react-redux": "^9.2.0",
     "redux-persist": "^6.0.0",
-    "swiper": "^12.1.1"
+    "swiper": "^12.1.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
