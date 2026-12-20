@@ -18,6 +18,7 @@ export default function BestSellerCard({ product }: BestSellerCardProps) {
           src={product.thumbnail}
           alt={product.name}
           fill
+          sizes="96px"
           className="object-contain transition-transform duration-300 group-hover:scale-105"
         />
       </div>

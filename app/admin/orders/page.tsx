@@ -160,7 +160,7 @@ export default function AdminOrdersPage() {
                     className="flex items-center gap-3 rounded-lg bg-slate-50 p-2.5"
                   >
                     <div className="relative h-10 w-10 shrink-0 rounded border border-slate-200 bg-white overflow-hidden">
-                      <Image src={item.thumbnail} alt={item.name} fill className="object-contain p-1" />
+                      <Image src={item.thumbnail} alt={item.name} fill sizes="40px" className="object-contain p-1" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="truncate text-xs font-semibold text-slate-800">{item.name}</p>

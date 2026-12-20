@@ -10,7 +10,7 @@ export default async function Category() {
     <div className="px-2 2xl:px-0">
       <SectionHeader title="Categories" subtitle="Explore our categories" />
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
-        {data.slice(0, 4).map((category: TCategory) => (
+        {(data || []).slice(0, 4).map((category: TCategory) => (
           <CategoryCard key={category._id} category={category} />
         ))}
       </div>

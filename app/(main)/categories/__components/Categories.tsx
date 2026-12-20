@@ -12,7 +12,7 @@ export default function Categories({ payload }: CategoriesProps) {
       <div className="pb-10">
         <SectionHeader title="All Categories" subtitle="Categories" />
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-          {payload.map((category: TCategory) => (
+          {(payload || []).map((category: TCategory) => (
             <CategoryCard key={category._id} category={category} />
           ))}
         </div>

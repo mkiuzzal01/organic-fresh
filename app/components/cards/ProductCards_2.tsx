@@ -6,7 +6,7 @@ import { showToast } from '@/app/utils/Toast';
 import { Heart, ShoppingCart, Star } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCallback, useMemo } from 'react';;
+import { useCallback, useMemo } from 'react';
 
 interface ProductCardsProps {
   payload: ShopProduct;
@@ -14,8 +14,11 @@ interface ProductCardsProps {
 
 export default function ProductCards_2({ payload }: ProductCardsProps) {
   const dispatch = useAppDispatch();
-
   const wishlistItems = useAppSelector((state) => state.wishList.items);
+
+  const hasDiscount =
+    payload?.discount_price > 0 && payload?.discount_price < payload?.price;
+  const effectivePrice = hasDiscount ? payload.discount_price : payload.price;
 
   const isInWishlist = useMemo(
     () => wishlistItems.some((item) => item.id === payload._id),
@@ -31,17 +34,15 @@ export default function ProductCards_2({ payload }: ProductCardsProps) {
         id: payload._id,
         slug: payload.slug,
         name: payload.name,
-        price: payload.price,
+        price: effectivePrice,
         thumbnail: payload.thumbnail,
         mainCategory: payload.mainCategory,
       })
     );
-  }, [dispatch, isInWishlist, payload]);
-
+  }, [dispatch, effectivePrice, isInWishlist, payload]);
 
   return (
     <div className="group relative flex gap-4 sm:gap-6 bg-white border border-slate-100 rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-lg hover:shadow-slate-200/60 hover:border-slate-200 transition-all duration-300">
-      {/* Wishlist */}
       <button
         title="Add to wishlist"
         disabled={isInWishlist}
@@ -51,7 +52,6 @@ export default function ProductCards_2({ payload }: ProductCardsProps) {
         <Heart size={16} strokeWidth={2} />
       </button>
 
-      {/* Image */}
       <div className="relative w-28 h-28 sm:w-36 sm:h-36 shrink-0 overflow-hidden rounded-xl bg-slate-50">
         <Image
           src={payload?.thumbnail || '/images/products/apple.svg'}
@@ -62,15 +62,14 @@ export default function ProductCards_2({ payload }: ProductCardsProps) {
         />
       </div>
 
-      {/* Content */}
       <div className="flex flex-1 flex-col justify-between min-w-0 pr-6">
         <div className="flex flex-col gap-1.5">
-          {/* Name */}
-          <h3 className="text-sm sm:text-base font-semibold text-slate-800 leading-snug line-clamp-2 group-hover:text-[#81b03f] transition-colors duration-200">
-            {payload?.name}
-          </h3>
+          <Link href={`/shop/${payload?.slug}`}>
+            <h3 className="text-sm sm:text-base font-semibold text-slate-800 leading-snug line-clamp-2 group-hover:text-[#81b03f] transition-colors duration-200">
+              {payload?.name}
+            </h3>
+          </Link>
 
-          {/* Rating */}
           {payload?.rating != null && (
             <div className="flex items-center gap-1">
               {Array.from({ length: 5 }).map((_, i) => (
@@ -89,10 +88,12 @@ export default function ProductCards_2({ payload }: ProductCardsProps) {
           )}
         </div>
 
-        {/* Price + CTA */}
         <div className="flex items-center gap-3 mt-3">
           <div className="flex items-baseline gap-1.5">
-            <span className="text-base sm:text-lg font-bold text-slate-800">৳ {payload?.price}</span>
+            <span className="text-base sm:text-lg font-bold text-slate-800">৳ {effectivePrice}</span>
+            {hasDiscount && (
+              <span className="text-xs text-slate-400 line-through">৳ {payload.price}</span>
+            )}
           </div>
 
           <div className="h-4 w-px bg-slate-200" />

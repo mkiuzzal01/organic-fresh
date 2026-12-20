@@ -11,7 +11,8 @@ export function showToast({
   alignment?: "left" | "center" | "right";
   duration?: number;
 }) {
-  // Create container if it doesn't exist
+  if (typeof document === "undefined") return;
+
   let container = document.getElementById("toast-container");
 
   if (!container) {
@@ -24,7 +25,6 @@ export function showToast({
     container.style.zIndex = "9999";
     container.style.maxWidth = "90vw";
 
-    // Position
     container.style[position] = "20px";
 
     if (alignment === "left") container.style.left = "20px";
@@ -37,17 +37,15 @@ export function showToast({
     document.body.appendChild(container);
   }
 
-  // Type styles
   const typeStyles: Record<string, { bg: string; icon: string }> = {
-    success: { bg: "#d1fae5", icon: "✓" }, // green
-    error: { bg: "#fee2e2", icon: "✕" },   // red
-    warning: { bg: "#fef3c7", icon: "!" }, // yellow
-    info: { bg: "#dbeafe", icon: "i" },    // blue
+    success: { bg: "#d1fae5", icon: "✓" },
+    error: { bg: "#fee2e2", icon: "✕" },
+    warning: { bg: "#fef3c7", icon: "!" },
+    info: { bg: "#dbeafe", icon: "i" },
   };
 
-  const { bg, icon } = typeStyles[type];
+  const { bg, icon } = typeStyles[type] || typeStyles.info;
 
-  // Create toast element
   const toast = document.createElement("div");
   toast.style.background = bg;
   toast.style.border = "1px solid rgba(0,0,0,0.1)";
@@ -61,32 +59,44 @@ export function showToast({
   toast.style.opacity = "0";
   toast.style.transition = "all 0.25s ease";
 
-  toast.innerHTML = `
-    <div style="font-weight:bold; font-size:18px;">${icon}</div>
-    <div style="flex:1; font-size:14px; color:#111;">${message}</div>
-    <button style="background:none;border:none;color:#888;font-size:14px;cursor:pointer;">✕</button>
-  `;
+  const iconEl = document.createElement("div");
+  iconEl.style.fontWeight = "bold";
+  iconEl.style.fontSize = "18px";
+  iconEl.textContent = icon;
 
-  // Close button
-  const btn = toast.querySelector("button");
-  btn?.addEventListener("click", () => {
+  const messageEl = document.createElement("div");
+  messageEl.style.flex = "1";
+  messageEl.style.fontSize = "14px";
+  messageEl.style.color = "#111";
+  messageEl.textContent = message;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.style.background = "none";
+  btn.style.border = "none";
+  btn.style.color = "#888";
+  btn.style.fontSize = "14px";
+  btn.style.cursor = "pointer";
+  btn.textContent = "✕";
+
+  const dismiss = () => {
     toast.style.opacity = "0";
     toast.style.transform = "translateY(-10px) scale(0.95)";
     setTimeout(() => toast.remove(), 200);
-  });
+  };
+
+  btn.addEventListener("click", dismiss);
+
+  toast.appendChild(iconEl);
+  toast.appendChild(messageEl);
+  toast.appendChild(btn);
 
   container.appendChild(toast);
 
-  // Animate in
   requestAnimationFrame(() => {
     toast.style.opacity = "1";
     toast.style.transform = "translateY(0) scale(1)";
   });
 
-  // Auto-remove after duration
-  setTimeout(() => {
-    toast.style.opacity = "0";
-    toast.style.transform = "translateY(-10px) scale(0.95)";
-    setTimeout(() => toast.remove(), 200);
-  }, duration);
+  setTimeout(dismiss, duration);
 }

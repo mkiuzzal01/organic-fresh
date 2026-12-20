@@ -8,11 +8,11 @@ import { usePathname } from 'next/navigation';
 import SheetContainer from '../shared/modals/SheetContainer';
 import Cart from '../add-to-cart/Cart';
 import SearchField from '../shared/inputs/SearchField';
+import { selectCurrentUser } from '@/app/redux/features/auth/authSlice';
 import { useAppDispatch, useAppSelector } from '@/app/redux/hooks/hook';
 import { setCartModal, setSearchModal } from '@/app/redux/features/modal/modalSlice';
 import Dropdown from '../shared/modals/Dropdown';
-import { logout } from '@/app/redux/features/auth/authSlice';
-import { selectCurrentUser } from '@/app/redux/features/auth/authSlice';
+import { usePerformLogout } from '@/app/utils/useLogoutAction';
 import { showToast } from '@/app/utils/Toast';
 
 export default function Navbar() {
@@ -20,6 +20,7 @@ export default function Navbar() {
   const { itemsCount } = useAppSelector((state) => state.cart);
   const { isCartOpen, isSearchOpen } = useAppSelector((state) => state.modal);
   const user = useAppSelector(selectCurrentUser)
+  const performLogout = usePerformLogout()
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
@@ -43,8 +44,8 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const handleLogout = () => {
-    dispatch(logout())
+  const handleLogout = async () => {
+    await performLogout()
     showToast({
       message: "Logout successfully",
       type: "warning",

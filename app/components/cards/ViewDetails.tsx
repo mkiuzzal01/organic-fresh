@@ -16,7 +16,6 @@ import ProductReviews from '../shared/ProductReviews';
 import ItemsCountButton from '../shared/buttons/ItemsCountButton';
 import AddToCart_2 from '../shared/buttons/AddToCart_2';
 
-
 interface ViewDetailsProps {
   payload: IProductDetails;
 }
@@ -40,6 +39,9 @@ export default function ViewDetails({ payload }: ViewDetailsProps) {
   } = payload;
 
   const productImages = images?.length ? images : [thumbnail];
+  const hasDiscount = discount_price > 0 && discount_price < price;
+  const effectivePrice = hasDiscount ? discount_price : price;
+  const outOfStock = stock <= 0;
 
   return (
     <div>
@@ -50,7 +52,7 @@ export default function ViewDetails({ payload }: ViewDetailsProps) {
               {
                 '--swiper-navigation-color': '#81b03f',
                 '--swiper-pagination-color': '#81b03f',
-              } as any
+              } as React.CSSProperties
             }
             spaceBetween={10}
             navigation
@@ -79,26 +81,25 @@ export default function ViewDetails({ payload }: ViewDetailsProps) {
                 <div
                   className={`relative aspect-video ${productImages.length > 1 ? '' : 'h-20'} border hover:border-[#81b03f]`}
                 >
-                  <Image src={img} alt={name} fill className="object-contain" />
+                  <Image src={img} alt={name} fill sizes="120px" className="object-contain" />
                 </div>
               </SwiperSlide>
             ))}
           </Swiper>
         </div>
         <div className="space-y-6">
-
           <div>
             <h1 className="text-3xl font-bold text-gray-900">{name}</h1>
           </div>
 
           <div>
-            {discount_price > 0 ? (
+            {hasDiscount ? (
               <div className="flex items-center gap-3">
-                <span className="text-2xl font-semibold text-primary">৳ {discount_price}</span>
+                <span className="text-2xl font-semibold text-[#81b03f]">৳ {discount_price}</span>
                 <span className="line-through text-gray-400">৳ {price}</span>
               </div>
             ) : (
-                <div className="text-2xl font-semibold text-primary">৳ {price}</div>
+              <div className="text-2xl font-semibold text-[#81b03f]">৳ {price}</div>
             )}
           </div>
           <div>
@@ -106,18 +107,29 @@ export default function ViewDetails({ payload }: ViewDetailsProps) {
             <div>{short_description}</div>
           </div>
 
-          {/* Product Info */}
           <div className="border border-[#81b03f] rounded-lg p-4 bg-gray-50 space-y-2 text-sm">
             <InfoRow label="Product Code" value={code} />
-            <InfoRow label="Stock" value={stock} />
+            <InfoRow label="Stock" value={outOfStock ? 'Out of stock' : stock} />
             <InfoRow label="Customer Rating" value={`${rating} ★`} />
           </div>
 
-          {/* Actions */}
-          <div className="flex items-center gap-4 pt-2">
-            <ItemsCountButton min={1} max={stock} quantity={quantity} setQuantity={setQuantity} />
-            <AddToCart_2 id={_id} code={code} name={name} price={price} quantity={quantity} thumbnail={thumbnail} />
-          </div>
+          {outOfStock ? (
+            <div className="inline-block rounded-lg bg-red-50 border border-red-200 px-4 py-2 text-sm font-semibold text-red-600">
+              Currently Out of Stock
+            </div>
+          ) : (
+            <div className="flex items-center gap-4 pt-2">
+              <ItemsCountButton min={1} max={stock} quantity={quantity} setQuantity={setQuantity} />
+              <AddToCart_2
+                id={_id}
+                code={code}
+                name={name}
+                price={effectivePrice}
+                quantity={quantity}
+                thumbnail={thumbnail}
+              />
+            </div>
+          )}
         </div>
       </div>
       <ProductReviews id={_id} description={description} reviews={payload.reviews || []} />

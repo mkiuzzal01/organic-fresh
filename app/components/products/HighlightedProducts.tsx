@@ -10,7 +10,7 @@ export default async function HighlightedProducts() {
   return (
     <Container className="px-2 2xl:px-0">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {data.slice(1, 4).map((section: ISection) => (
+        {(data || []).slice(1, 4).map((section: ISection) => (
           <OfferedProducts
             key={section._id}
             title1={section.title}

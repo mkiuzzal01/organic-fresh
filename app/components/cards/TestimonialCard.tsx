@@ -17,6 +17,7 @@ export default function TestimonialCard({ image, name, message, rating }: Testim
           src={image}
           alt={name}
           fill
+          sizes="64px"
           className="object-cover rounded-full"
         />
       </div>

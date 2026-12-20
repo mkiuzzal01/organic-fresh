@@ -20,7 +20,13 @@ export default function BlogDetails({ blog }: Props) {
       {/* Thumbnail */}
       {thumbnail ? (
         <div className="w-full aspect-video relative">
-          <Image src={thumbnail} alt={title} fill className="object-cover rounded-lg" />
+          <Image
+            src={thumbnail}
+            alt={title}
+            fill
+            sizes="(max-width: 768px) 100vw, 66vw"
+            className="object-cover rounded-lg"
+          />
         </div>
       ) : (
         <div className="w-full aspect-video bg-gray-200 flex items-center justify-center rounded-lg">

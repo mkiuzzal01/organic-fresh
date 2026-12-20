@@ -195,7 +195,7 @@ export default function AdminOverviewPage() {
               {topProducts.map((p) => (
                 <div key={p._id} className="flex items-center gap-3">
                   <div className="relative h-10 w-10 shrink-0 rounded-lg border border-slate-100 bg-slate-50 overflow-hidden">
-                    <Image src={p.thumbnail} alt={p.name} fill className="object-contain p-1" />
+                    <Image src={p.thumbnail} alt={p.name} fill sizes="40px" className="object-contain p-1" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="truncate text-sm font-medium text-slate-800">{p.name}</p>

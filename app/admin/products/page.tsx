@@ -232,7 +232,7 @@ export default function AdminProductsPage() {
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <div className="relative h-11 w-11 shrink-0 rounded-lg border border-slate-200 bg-slate-50 overflow-hidden">
-                        <Image src={p.thumbnail} alt={p.name} fill className="object-contain p-1" />
+                        <Image src={p.thumbnail} alt={p.name} fill sizes="44px" className="object-contain p-1" />
                       </div>
                       <div>
                         <div className="font-medium text-slate-900">{p.name}</div>
@@ -403,6 +403,18 @@ export default function AdminProductsPage() {
               rows={2}
               value={form.short_description}
               onChange={(e) => setForm({ ...form, short_description: e.target.value })}
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">
+              Full Description (Text or basic HTML)
+            </label>
+            <textarea
+              rows={3}
+              value={form.description}
+              onChange={(e) => setForm({ ...form, description: e.target.value })}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>

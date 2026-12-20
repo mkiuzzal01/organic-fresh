@@ -40,8 +40,12 @@ export default function LoginForm({ redirect }: { redirect?: string }) {
           alignment: "right",
         });
 
+        const safeRedirect =
+          redirect && redirect.startsWith('/') && !redirect.startsWith('//')
+            ? redirect
+            : null;
         const destination =
-          redirect || (decoded?.role === "admin" ? "/admin" : "/");
+          safeRedirect || (decoded?.role === "admin" ? "/admin" : "/");
         navigate.push(destination);
       }
     } catch (error: any) {

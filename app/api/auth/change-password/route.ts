@@ -16,6 +16,10 @@ export async function POST(req: NextRequest) {
       return jsonError('Current and new passwords are required', 400);
     }
 
+    if (body.newPassword.length < 6) {
+      return jsonError('New password must be at least 6 characters', 400);
+    }
+
     const res = updateDemoDb((db) => {
       const user = db.users.find((u) => !u.isDeleted && u._id === auth.userId);
       if (!user) return { error: 'User not found', status: 404 };

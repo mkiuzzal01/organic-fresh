@@ -51,7 +51,8 @@ export default function QueryAction({
     return () => clearTimeout(handler);
   }, [searchInput, searchParams, updateQuery]);
 
-  const rangePercent = (Math.min(1000, Math.max(10, range)) / 1000) * 100;
+  const rangePercent =
+    range > 0 ? (Math.min(1000, Math.max(10, range)) / 1000) * 100 : 100;
 
   return (
     <div className="w-full">
@@ -162,9 +163,20 @@ export default function QueryAction({
               <SlidersHorizontal size={13} />
               <span>Price Range</span>
             </div>
-            <span className="rounded-lg bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700">
-              ৳ {range.toLocaleString()}
-            </span>
+            <div className="flex items-center gap-1.5">
+              {range > 0 && (
+                <button
+                  type="button"
+                  onClick={() => updateQuery('range', 0)}
+                  className="text-[10px] font-semibold text-[#81b03f] hover:underline"
+                >
+                  Reset
+                </button>
+              )}
+              <span className="rounded-lg bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-700">
+                {range > 0 ? `≤ ৳ ${range.toLocaleString()}` : 'All prices'}
+              </span>
+            </div>
           </div>
 
           <div className="relative flex items-center">

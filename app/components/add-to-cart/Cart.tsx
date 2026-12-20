@@ -1,8 +1,8 @@
 "use client";
 import Image from "next/image";
-import { useAppDispatch, useAppSelector } from "@/app/redux/hooks/hook";
-import { removeFromCart } from "@/app/redux/features/cart/cartSlice";
 import Link from "next/link";
+import { useAppDispatch, useAppSelector } from "@/app/redux/hooks/hook";
+import { removeFromCart, updateCartQuantity } from "@/app/redux/features/cart/cartSlice";
 import { setCartModal } from "@/app/redux/features/modal/modalSlice";
 
 export default function Cart() {
@@ -29,7 +29,7 @@ export default function Cart() {
     <div className="flex flex-col justify-between">
       <div className="space-y-6">
         {items.map((item) => (
-          <div key={item.id} className="flex gap-4">
+          <div key={item.id} className="flex gap-4 items-center">
             <div className="relative w-20 h-20 shrink-0 border bg-white">
               <Image
                 src={item.thumbnail}
@@ -40,15 +40,41 @@ export default function Cart() {
               />
             </div>
 
-            <div className="flex-1">
-              <h3 className="font-medium text-gray-800">{item.name}</h3>
+            <div className="flex-1 min-w-0">
+              <h3 className="font-medium text-gray-800 truncate">{item.name}</h3>
               <p className="text-gray-500 text-sm">{item.price} ৳</p>
-              <p className="text-red-500 text-sm font-medium">x{item.quantity}</p>
+              <div className="mt-1.5 inline-flex items-center gap-2 border border-gray-200 rounded px-1.5 py-0.5">
+                <button
+                  type="button"
+                  aria-label="Decrease quantity"
+                  onClick={() =>
+                    dispatch(updateCartQuantity({ id: item.id, quantity: item.quantity - 1 }))
+                  }
+                  className="px-1.5 text-sm font-bold text-gray-600 hover:text-[#81b03f]"
+                >
+                  −
+                </button>
+                <span className="text-xs font-semibold text-gray-800 min-w-4 text-center">
+                  {item.quantity}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Increase quantity"
+                  onClick={() =>
+                    dispatch(updateCartQuantity({ id: item.id, quantity: item.quantity + 1 }))
+                  }
+                  className="px-1.5 text-sm font-bold text-gray-600 hover:text-[#81b03f]"
+                >
+                  +
+                </button>
+              </div>
             </div>
 
             <button
+              type="button"
               onClick={() => dispatch(removeFromCart(item.id))}
               className="text-gray-400 hover:text-red-500 text-lg"
+              aria-label={`Remove ${item.name}`}
             >
               ✕
             </button>

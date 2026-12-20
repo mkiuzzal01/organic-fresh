@@ -20,7 +20,11 @@ export async function PATCH(
 
       const oldSlug = cat.slug;
       if (body.name !== undefined) cat.name = body.name.trim();
-      if (body.slug !== undefined && body.slug.trim()) cat.slug = slugify(body.slug);
+      if (body.slug !== undefined && body.slug.trim()) {
+        const candidate = slugify(body.slug) || cat.slug;
+        const duplicate = db.categories.some((c) => c._id !== id && c.slug === candidate);
+        cat.slug = duplicate ? `${candidate}-${Date.now().toString().slice(-3)}` : candidate;
+      }
       if (body.image !== undefined && body.image.trim()) cat.image = body.image.trim();
       if (body.serial !== undefined) cat.serial = Number(body.serial);
 

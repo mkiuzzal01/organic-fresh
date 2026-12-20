@@ -15,6 +15,7 @@ export default function CategoryCard({ category }: Props) {
           src={category.image || '/images/categories/fruits.svg'}
           alt={category.name || 'Category Image'}
           fill
+          sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 25vw"
           className="object-cover w-full h-full duration-300 group-hover:scale-110"
         />
 

@@ -35,7 +35,13 @@ export default function page() {
         <div className='space-y-6'>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
             <div className='relative w-full h-full aspect-square overflow-hidden rounded-xl'>
-              <Image src="/images/sections/about-farm.jpg" alt="Our organic farm" fill className='w-full h-full object-cover' />
+              <Image
+                src="/images/sections/about-farm.jpg"
+                alt="Our organic farm"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className='w-full h-full object-cover'
+              />
             </div>
             <div className='space-y-4'>
               <h2 className='text-3xl font-bold italic'>Story from our farm</h2>
@@ -72,7 +78,13 @@ export default function page() {
           <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6'>
             {team.map((member, index) => (
               <div key={index} className='relative w-full h-full aspect-square border border-gray-200 hover:shadow-xl transition-all duration-300'>
-                <Image src={member.image} alt="About" fill className='w-full h-full object-cover' />
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  fill
+                  sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  className='w-full h-full object-cover'
+                />
                 <div className='absolute bottom-0 left-0 right-0 bg-white p-4'>
                   <h3 className='font-bold'>{member.name}</h3>
                   <p className='text-gray-500'>{member.role}</p>

@@ -22,6 +22,14 @@ export async function POST(req: NextRequest) {
       return jsonError('All fields are required', 400);
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return jsonError('Please provide a valid email address', 400);
+    }
+
+    if (password.length < 6) {
+      return jsonError('Password must be at least 6 characters', 400);
+    }
+
     const result = updateDemoDb((db) => {
       const exists = db.users.some((u) => !u.isDeleted && u.email.toLowerCase() === email);
       if (exists) {

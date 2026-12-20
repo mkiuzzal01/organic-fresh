@@ -22,12 +22,12 @@ import {
 } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/app/redux/hooks/hook';
 import {
-  logout,
   selectCurrentToken,
   selectCurrentUser,
   setUser,
   type TUser,
 } from '@/app/redux/features/auth/authSlice';
+import { usePerformLogout } from '@/app/utils/useLogoutAction';
 import { useLoginMutation } from '@/app/redux/features/auth/auth.api';
 import { showToast } from '@/app/utils/Toast';
 import { adminApi } from '../_lib/adminApi';
@@ -48,6 +48,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const dispatch = useAppDispatch();
   const user = useAppSelector(selectCurrentUser);
   const token = useAppSelector(selectCurrentToken);
+  const performLogout = usePerformLogout();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [email, setEmail] = useState('admin@organicfresh.demo');
@@ -254,8 +255,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             View Live Storefront
           </Link>
           <button
-            onClick={() => {
-              dispatch(logout());
+            onClick={async () => {
+              await performLogout();
               router.push('/');
             }}
             className="w-full flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-red-400 hover:bg-slate-800 transition"

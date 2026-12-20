@@ -49,7 +49,7 @@ export default async function Footer() {
     {
       id: 'category',
       title: 'Categories',
-      categories: data.slice(0, 4).map((category: TCategory) => ({
+      categories: (data || []).slice(0, 4).map((category: TCategory) => ({
         id: category._id,
         name: category.name,
         image: category.image,

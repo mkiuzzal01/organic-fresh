@@ -12,7 +12,13 @@ export default function BlogCard({ blog }: { blog: TBlog }) {
       {/* Blog Image */}
       <div className="relative w-full h-96">
         {thumbnail && (
-          <Image src={thumbnail} alt={title || 'Blog Image'} fill className="object-cover" />
+          <Image
+            src={thumbnail}
+            alt={title || 'Blog Image'}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover"
+          />
         )}
       </div>
 

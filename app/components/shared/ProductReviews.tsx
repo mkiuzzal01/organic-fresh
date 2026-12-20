@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import ReviewForm from './forms/ReviewForm';
 import { IReview } from '@/app/redux/types/TProductDetails';
+import { sanitizeHtml } from '@/app/utils/sanitizeHtml';
 
 type TabType = 'description' | 'reviews';
 
@@ -106,10 +107,11 @@ function TabButton({
 }
 
 function DescriptionContent({ description }: { description: string }) {
+  const safeHtml = useMemo(() => sanitizeHtml(description), [description]);
   return (
     <div
       className="prose max-w-none text-justify text-gray-700"
-      dangerouslySetInnerHTML={{ __html: description }}
+      dangerouslySetInnerHTML={{ __html: safeHtml }}
     />
   );
 }

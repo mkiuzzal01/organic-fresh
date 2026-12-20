@@ -18,6 +18,7 @@ export default function OfferedCard({ image, title, slug, price }: Props) {
             src={image || '/images/products/apple.svg'}
             alt={title || 'product'}
             fill
+            sizes="(max-width: 768px) 100vw, 33vw"
             className="object-contain p-3"
           />
         </div>

@@ -13,7 +13,7 @@ export default async function Blog() {
       <Container className="px-2 2xl:px-0">
         <SectionHeader title="From our blog" subtitle="Keep Updated With Us" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {blogData.map((blog: TBlog, idx: number) => (
+          {(blogData || []).map((blog: TBlog, idx: number) => (
             <BlogCard key={idx} blog={blog} />
           ))}
         </div>

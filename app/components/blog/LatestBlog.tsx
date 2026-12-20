@@ -15,15 +15,15 @@ export default async function LatestBlog({ title }: Props) {
     <div>
       <h2 className="text-2xl font-bold border-b border-gray-200">{title}</h2>
       <div className="flex flex-col gap-4 pt-4">
-        {blogData.map((blog: TBlog, idx: number) => (
+        {(blogData || []).map((blog: TBlog, idx: number) => (
           <Link href={`/blog/${blog.slug}`} key={idx}>
             <div className="flex items-center gap-4 border border-gray-200 transition p-2 hover:shadow-md">
               <Image
-                src={blog.thumbnail || ''}
-                alt={blog.title || ''}
+                src={blog.thumbnail || '/images/blogs/farm-to-table.svg'}
+                alt={blog.title || 'Blog article'}
                 width={100}
                 height={100}
-                className="object-cover"
+                className="object-cover rounded"
               />
               <div>
                 <h3 className="font-semibold">{blog.title || ''}</h3>

@@ -19,7 +19,11 @@ export async function PATCH(
       if (!blog) return null;
 
       if (body.title !== undefined) blog.title = body.title.trim();
-      if (body.slug !== undefined && body.slug.trim()) blog.slug = slugify(body.slug);
+      if (body.slug !== undefined && body.slug.trim()) {
+        const candidate = slugify(body.slug) || blog.slug;
+        const duplicate = db.blogs.some((b) => b._id !== id && b.slug === candidate);
+        blog.slug = duplicate ? `${candidate}-${Date.now().toString().slice(-4)}` : candidate;
+      }
       if (body.description !== undefined) blog.description = body.description;
       if (body.content !== undefined) blog.content = body.content;
       if (body.thumbnail !== undefined && body.thumbnail.trim()) blog.thumbnail = body.thumbnail.trim();

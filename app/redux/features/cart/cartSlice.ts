@@ -22,7 +22,7 @@ const initialState: CartState = {
   itemsCount: 0,
   shippingCharge: 50,
   subTotal: 0,
-  totalPrice: 50,
+  totalPrice: 0,
 };
 
 function recalculateTotals(state: CartState) {
@@ -50,6 +50,22 @@ const cartSlice = createSlice({
       recalculateTotals(state);
     },
 
+    updateCartQuantity: (
+      state,
+      action: PayloadAction<{ id: string; quantity: number }>
+    ) => {
+      const target = state.items.find((item) => item.id === action.payload.id);
+      if (!target) return;
+
+      if (action.payload.quantity <= 0) {
+        state.items = state.items.filter((item) => item.id !== action.payload.id);
+      } else {
+        target.quantity = action.payload.quantity;
+      }
+
+      recalculateTotals(state);
+    },
+
     removeFromCart: (state, action: PayloadAction<string>) => {
       state.items = state.items.filter((item) => item.id !== action.payload);
       recalculateTotals(state);
@@ -64,6 +80,7 @@ const cartSlice = createSlice({
   },
 });
 
-export const { addToCart, removeFromCart, clearCart } = cartSlice.actions;
+export const { addToCart, updateCartQuantity, removeFromCart, clearCart } =
+  cartSlice.actions;
 
 export default cartSlice.reducer;

@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useCreateOrderMutation } from "@/app/redux/features/checkout/checkout.api"
 import Container from "../Container"
 import SectionHeader from "../SectionHeader"
@@ -36,6 +37,17 @@ export default function CheckoutForm() {
 
 
   const onSubmit = async (value: FieldValues, reset: () => void) => {
+    if (!user) {
+      showToast({
+        message: "Please login to place an order",
+        type: "warning",
+        position: "bottom",
+        alignment: "right",
+      });
+      navigate.push(`/login?redirect=${encodeURIComponent(window.location.pathname)}`);
+      return;
+    }
+
     const orderData = {
       ...value,
       orderItems,
@@ -77,6 +89,22 @@ export default function CheckoutForm() {
       }, 3000)
 
     }
+  }
+
+  if (items.length === 0) {
+    return (
+      <Container className="px-4 2xl:px-0 py-16">
+        <SectionHeader title="Checkout" subtitle="Your cart is currently empty" />
+        <div className="text-center">
+          <Link
+            href="/shop"
+            className="inline-block bg-[#81b03f] text-white px-6 py-3 text-sm font-medium hover:bg-[#6d9434] transition"
+          >
+            Browse Products
+          </Link>
+        </div>
+      </Container>
+    )
   }
 
   return (

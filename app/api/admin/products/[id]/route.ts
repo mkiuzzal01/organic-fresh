@@ -22,7 +22,13 @@ export async function PATCH(
 
       if (body.name !== undefined) product.name = body.name.trim();
       if (body.code !== undefined) product.code = body.code.trim();
-      if (body.slug !== undefined && body.slug.trim()) product.slug = slugify(body.slug);
+      if (body.slug !== undefined && body.slug.trim()) {
+        const candidate = slugify(body.slug) || product.slug;
+        const duplicate = db.products.some(
+          (p) => !p.isDeleted && p._id !== id && p.slug === candidate
+        );
+        product.slug = duplicate ? `${candidate}-${Date.now().toString().slice(-4)}` : candidate;
+      }
       if (body.price !== undefined) product.price = Number(body.price);
       if (body.discount_price !== undefined) product.discount_price = Number(body.discount_price);
       if (body.stock !== undefined) {

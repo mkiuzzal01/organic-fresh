@@ -1,5 +1,6 @@
 'use client';
 import 'animate.css';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
@@ -20,7 +21,7 @@ const slides = [
     subtitle: 'Natural & Healthy',
     description: 'Eat clean, live green! Our products are sourced directly from local farms.',
     image: '/images/sections/banner-02.jpg',
-  }
+  },
 ];
 
 export default function Banner() {
@@ -38,20 +39,22 @@ export default function Banner() {
         {slides.map((slide, idx) => (
           <SwiperSlide key={idx}>
             <Container className="relative w-full">
-              {/* Background Image */}
-              <div
-                className="absolute inset-0 bg-center bg-cover"
-                style={{ backgroundImage: `url(${slide.image})` }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#faf8f4]/85 via-[#faf8f4]/40 to-transparent md:from-[#faf8f4]/55 md:via-transparent" />
+              <div className="absolute inset-0 overflow-hidden">
+                <Image
+                  src={slide.image}
+                  alt={slide.title}
+                  fill
+                  priority={idx === 0}
+                  sizes="100vw"
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#faf8f4]/85 via-[#faf8f4]/40 to-transparent md:from-[#faf8f4]/55 md:via-transparent" />
+              </div>
 
-
-              {/* Content */}
               <div className="relative z-10 mx-auto h-screen flex flex-col items-center justify-center gap-6 px-6 py-16 md:flex-row md:gap-12 md:py-24">
-                {/* Left Text */}
                 <div className="max-w-xl">
                   <p className="mb-4 text-sm font-semibold uppercase tracking-wider text-[#81b03f]">
-                    100% Natural & Fresh
+                    100% Natural &amp; Fresh
                   </p>
 
                   <h1 className="mb-6 animate__animated animate__fadeInUp animate__delay-0.5s text-3xl font-bold md:text-4xl lg:text-5xl">
@@ -65,11 +68,10 @@ export default function Banner() {
                     {slide.description}
                   </p>
 
-
                   <div className="flex flex-wrap gap-4">
                     <Link
                       href="/shop"
-                      className="rounded-full hover:shadow-lg bg-[#81b03f] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#81b03f]"
+                      className="rounded-full hover:shadow-lg bg-[#81b03f] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#6d9434]"
                     >
                       Shop Now
                     </Link>
@@ -83,8 +85,7 @@ export default function Banner() {
                   </div>
                 </div>
 
-                {/* Right empty for future images */}
-                <div className="hidden md:block flex-1"></div>
+                <div className="hidden md:block flex-1" />
               </div>
             </Container>
           </SwiperSlide>

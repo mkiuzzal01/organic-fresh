@@ -6,7 +6,6 @@ interface Props {
 }
 export default async function page({ searchParams }: Props) {
   const { redirect } = await searchParams;
-  console.log(redirect)
   return (
     <Container className='px-2 2xl:px-0'>
       <LoginForm redirect={redirect} />

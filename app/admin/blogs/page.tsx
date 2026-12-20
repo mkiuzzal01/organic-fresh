@@ -132,7 +132,7 @@ export default function AdminBlogsPage() {
               className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-xs flex flex-col"
             >
               <div className="relative h-44 w-full bg-slate-100">
-                <Image src={blog.thumbnail} alt={blog.title} fill className="object-cover" />
+                <Image src={blog.thumbnail} alt={blog.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
               </div>
               <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                 <div>

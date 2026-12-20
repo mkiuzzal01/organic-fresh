@@ -39,21 +39,23 @@ export default function OfferTime({
   );
 
   useEffect(() => {
-    if (!timeLeft) return;
-
-    const interval = setInterval(() => {
+    const tick = () => {
       const updated = calculateTimeLeft(targetDate);
-
+      setTimeLeft(updated);
       if (!updated) {
-        clearInterval(interval);
         onExpire?.();
       }
+      return Boolean(updated);
+    };
 
-      setTimeLeft(updated);
+    const interval = setInterval(() => {
+      if (!tick()) {
+        clearInterval(interval);
+      }
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [targetDate, timeLeft, onExpire]);
+  }, [targetDate, onExpire]);
 
   if (!timeLeft) {
     return (

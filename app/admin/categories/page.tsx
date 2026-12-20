@@ -129,7 +129,7 @@ export default function AdminCategoriesPage() {
               className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs flex items-center gap-4"
             >
               <div className="relative h-16 w-16 shrink-0 rounded-lg border border-slate-100 overflow-hidden bg-slate-50">
-                <Image src={cat.image} alt={cat.name} fill className="object-cover" />
+                <Image src={cat.image} alt={cat.name} fill sizes="64px" className="object-cover" />
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="font-semibold text-slate-900 truncate">{cat.name}</h3>

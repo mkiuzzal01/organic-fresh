@@ -10,6 +10,10 @@ export async function POST(req: NextRequest) {
       return jsonError('Reset token and new password are required', 400);
     }
 
+    if (body.password.length < 6) {
+      return jsonError('Password must be at least 6 characters', 400);
+    }
+
     const ok = updateDemoDb((db) => {
       const user = db.users.find((u) => !u.isDeleted && u.resetToken === body.token);
       if (!user) return false;
