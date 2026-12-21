@@ -32,7 +32,11 @@ export default function LoginForm({ redirect }: { redirect?: string }) {
           })
         );
         localStorage.setItem("accessToken", token);
-        Cookies.set("refreshToken", refreshToken, { expires: 60 });
+        Cookies.set("refreshToken", refreshToken, {
+          expires: 60,
+          sameSite: "lax",
+          secure: window.location.protocol === "https:",
+        });
         showToast({
           message: res.message,
           type: "success",

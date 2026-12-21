@@ -71,7 +71,11 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
         dispatch(setUser({ user: decoded, token: accessToken }));
         localStorage.setItem('accessToken', accessToken);
-        Cookies.set('refreshToken', refreshToken, { expires: 60 });
+        Cookies.set('refreshToken', refreshToken, {
+          expires: 60,
+          sameSite: 'lax',
+          secure: window.location.protocol === 'https:',
+        });
         showToast({ message: 'Signed in to Admin Panel', type: 'success' });
         router.refresh();
       }

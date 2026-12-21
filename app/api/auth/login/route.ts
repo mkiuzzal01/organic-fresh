@@ -36,9 +36,14 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    const isHttps =
+      req.nextUrl.protocol === 'https:' ||
+      req.headers.get('x-forwarded-proto') === 'https';
+
     res.cookies.set('refreshToken', refreshToken, {
       httpOnly: true,
       sameSite: 'lax',
+      secure: isHttps,
       path: '/',
       maxAge: 60 * 60 * 24 * 60,
     });
